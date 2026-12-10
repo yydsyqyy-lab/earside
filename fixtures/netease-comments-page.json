@@ -1,0 +1,61 @@
+{
+  "code": 200,
+  "data": {
+    "total": 1203,
+    "more": true,
+    "hotComments": [
+      {
+        "commentId": 90001,
+        "content": "副歌那句「故事的小黄花」，是我高中午休时用复读机反复倒带的一段。",
+        "time": 1796000000000,
+        "likedCount": 128,
+        "user": {
+          "userId": "n_ache_01",
+          "nickname": "阿澈",
+          "avatarUrl": ""
+        },
+        "beReplied": [
+          {
+            "content": "+1，同款青春。",
+            "user": { "nickname": "晚风不晚" }
+          }
+        ]
+      },
+      {
+        "commentId": 90002,
+        "content": "前奏一响，操场上的风就吹回来了。",
+        "time": 1796000600000,
+        "likedCount": 42,
+        "user": {
+          "userId": "n_wind_01",
+          "nickname": "晚风",
+          "avatarUrl": ""
+        }
+      }
+    ],
+    "comments": [
+      {
+        "commentId": 90003,
+        "content": "下雨天听这首，窗外的雨声和鼓点刚好合上。",
+        "time": 1796001000000,
+        "likedCount": 6,
+        "user": {
+          "userId": "n_ache_01",
+          "nickname": "阿澈",
+          "avatarUrl": ""
+        }
+      },
+      {
+        "commentId": 90004,
+        "content": "收藏夹里躺了三年，今天终于听懂。",
+        "time": 1796001200000,
+        "likedCount": 9,
+        "user": {
+          "userId": "n_other_01",
+          "nickname": "南栀",
+          "avatarUrl": ""
+        }
+      }
+    ]
+  }
+}

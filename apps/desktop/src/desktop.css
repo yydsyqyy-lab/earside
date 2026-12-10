@@ -1,0 +1,147 @@
+/*
+ * 只在桌面挂件窗口注入的样式（不改 apps/web 任何代码）。
+ * 目的：无边框透明窗口 + 圆角卡片 + 顶部拖动区 + 面板撑满窗口（外层不滚动）。
+ */
+
+html,
+body {
+  background: transparent !important;
+}
+
+#root {
+  background: transparent;
+  height: 100vh;
+}
+
+/* 卡片化：窗口本身透明，由 .stage 画出圆角面板 */
+.stage {
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  background: #07090e !important;
+  height: 100vh !important;
+  min-height: 0 !important;
+  padding: 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.aurora {
+  border-radius: 18px;
+}
+
+/* 外层不滚动，滚动条只留在面板内部 */
+.stage::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* 页面级页头 / 页脚不再参与桌面布局；窗口按钮并入面板 chrome */
+.page-head,
+.page-foot {
+  display: none !important;
+}
+
+/* 右侧给 preload 注入的收起 / 退出按钮留位置（按钮 48px + 右侧 12 + 6px 间距） */
+.panel__chrome {
+  padding-right: 66px !important;
+}
+
+/* 紧凑态：面板高度按内容走，窗口可以跟着缩 */
+.panel--compact {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.stage:has(.panel--compact) .layout {
+  flex: 0 0 auto !important;
+}
+
+.stage:has(.panel--compact) .panel-wrap {
+  height: auto !important;
+}
+
+/* 桌面端窗口操作按钮（preload 注入，不在 apps/web 里） */
+.es-window-actions {
+  position: fixed;
+  top: 22px;
+  right: 12px;
+  z-index: 2147483000;
+  display: flex;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+}
+
+.es-window-actions button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #9aa3b5;
+  background: rgba(15, 18, 26, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(8px);
+  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.es-window-actions button:hover {
+  color: #f3f1ea;
+  border-color: rgba(240, 180, 95, 0.5);
+  background: rgba(26, 31, 43, 0.92);
+}
+
+.es-window-actions button[data-act='quit']:hover {
+  color: #ff8d7a;
+  border-color: rgba(255, 141, 122, 0.55);
+}
+
+.layout {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  gap: 0 !important;
+}
+
+.panel-wrap {
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+.panel {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+.panel__scroll {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+.panel__footer {
+  flex: none !important;
+}
+
+/* 拖动区：外层留白（窗口 chrome 的拖动走 preload IPC，见面板拖动） */
+.stage {
+  -webkit-app-region: drag;
+}
+
+/* 交互元素必须保持可点击 */
+button,
+input,
+a,
+select,
+textarea,
+[role='button'],
+.layout,
+.panel,
+.panel__chrome,
+.panel__scroll,
+.panel__footer,
+.tabs,
+.search,
+.diag-drawer {
+  -webkit-app-region: no-drag;
+}

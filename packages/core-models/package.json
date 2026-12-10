@@ -1,0 +1,12 @@
+{
+  "name": "@earside/core-models",
+  "version": "1.1.0-web",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  }
+}

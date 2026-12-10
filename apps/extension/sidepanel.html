@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>侧耳 EarSide</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        padding: 22px;
+        background: #0b0e14;
+        color: #f3f1ea;
+        font: 13px/1.6 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      }
+      h1 { font-size: 16px; margin: 0 0 4px; letter-spacing: 0.08em; }
+      p { color: #8f97a8; margin: 8px 0; }
+      code { color: #f0b45f; font-family: Consolas, monospace; }
+      button {
+        width: 100%;
+        margin-top: 12px;
+        padding: 9px;
+        border-radius: 9px;
+        border: 1px solid rgba(240, 180, 95, 0.3);
+        background: rgba(240, 180, 95, 0.12);
+        color: #f0b45f;
+        cursor: pointer;
+        font: inherit;
+      }
+      #status { margin-top: 14px; font-size: 11px; color: #7fd6c2; }
+    </style>
+  </head>
+  <body>
+    <h1>侧耳 EarSide</h1>
+    <p>这是 MV3 侧栏骨架。当前 demo 的完整界面由本地服务提供：</p>
+    <p><code>npm run demo</code> → <code>http://127.0.0.1:4317</code></p>
+    <p>侧栏后续通过 token 握手加载本地悬浮窗；页面适配器由 <code>content.js</code> 注入。</p>
+    <button id="open">打开本地界面</button>
+    <div id="status">正在检查本地服务…</div>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

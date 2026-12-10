@@ -1,0 +1,13 @@
+{
+  "name": "@earside/cli",
+  "version": "1.1.0-web",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "earside-p0": "./src/index.ts"
+  },
+  "dependencies": {
+    "@earside/adapters": "*",
+    "@earside/core-models": "*"
+  }
+}

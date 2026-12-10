@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/protocol" },
+    { "path": "./packages/core-models" },
+    { "path": "./packages/adapters" },
+    { "path": "./packages/env" },
+    { "path": "./apps/server" },
+    { "path": "./apps/cli" }
+  ]
+}

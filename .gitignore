@@ -1,0 +1,14 @@
+node_modules/
+.npm-cache/
+.scratch/
+.data/
+.idea/
+apps/web/dist/
+dist/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
+apps/desktop/dist/
+apps/desktop/release/
+

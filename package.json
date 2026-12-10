@@ -1,0 +1,49 @@
+{
+  "name": "earside",
+  "version": "1.5.3-desktop",
+  "private": true,
+  "description": "侧耳 EarSide · 随播评论人物检索工具（本地索引 demo）",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/server",
+    "apps/web",
+    "apps/cli",
+    "apps/desktop"
+  ],
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build": "tsc -b apps/server apps/cli",
+    "build:web": "node apps/web/build.mjs",
+    "desktop": "node apps/desktop/build.mjs && node apps/desktop/launch.mjs",
+    "desktop:build": "node apps/desktop/build.mjs",
+    "dist": "node scripts/package.mjs",
+    "web": "node scripts/web.mjs",
+    "web-demo": "node scripts/web.mjs --demo",
+    "live:probe": "node scripts/live-probe.mjs",
+    "typecheck": "npm run build && tsc -p apps/web/tsconfig.json",
+    "env:check": "npm run build && node scripts/env-check.mjs",
+    "env:list": "npm run build && node scripts/env-check.mjs --list",
+    "p0": "npm run build && node apps/cli/dist/index.js",
+    "reset": "node scripts/reset.mjs",
+    "db": "node scripts/db.mjs",
+    "db:stats": "node scripts/db.mjs stats",
+    "db:backup": "node scripts/db.mjs backup",
+    "db:vacuum": "node scripts/db.mjs vacuum",
+    "db:prune": "node scripts/db.mjs prune"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

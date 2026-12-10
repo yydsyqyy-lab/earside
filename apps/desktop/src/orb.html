@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>侧耳</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: transparent;
+        overflow: hidden;
+        user-select: none;
+        cursor: default;
+      }
+
+      .orb {
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        cursor: grab;
+        background:
+          radial-gradient(circle at 32% 28%, rgba(255, 232, 200, 0.34), transparent 42%),
+          radial-gradient(circle at 70% 82%, rgba(127, 214, 194, 0.26), transparent 55%),
+          linear-gradient(160deg, #1b2130 0%, #0b0e15 62%, #070910 100%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow:
+          0 10px 26px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12),
+          0 0 0 1px rgba(240, 180, 95, 0.12);
+        transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+        -webkit-app-region: no-drag;
+      }
+
+      .orb:hover {
+        transform: scale(1.05);
+        border-color: rgba(240, 180, 95, 0.45);
+        box-shadow:
+          0 12px 30px rgba(0, 0, 0, 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          0 0 18px rgba(240, 180, 95, 0.22);
+      }
+
+      .orb:active {
+        cursor: grabbing;
+        transform: scale(0.97);
+      }
+
+      /* 有歌时描边换成暖色，和默认球区分开 */
+      .orb.is-track {
+        border-color: rgba(240, 180, 95, 0.38);
+      }
+
+      .orb__halo {
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 1px solid rgba(240, 180, 95, 0.22);
+        opacity: 0;
+        transition: opacity 200ms ease;
+      }
+
+      .orb:hover .orb__halo {
+        opacity: 1;
+        animation: pulse 2.4s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.55;
+        }
+        50% {
+          transform: scale(1.08);
+          opacity: 0.15;
+        }
+      }
+
+      /*
+       * 两层脸：默认球（波形图标）和封面。
+       * 用透明度切换而不是 display，切歌时不会闪一下。
+       */
+      .orb__face {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        transition: opacity 180ms ease;
+      }
+
+      .orb__face--cover {
+        opacity: 0;
+      }
+
+      .orb.is-track .orb__face--cover {
+        opacity: 1;
+      }
+
+      .orb.is-track .orb__face--default {
+        opacity: 0;
+      }
+
+      .orb__face--default svg {
+        position: relative;
+        z-index: 1;
+        filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+      }
+
+      .orb__face--cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 50%;
+        /* 动画常驻，只切 play-state：暂停时停在当前角度，恢复播放接着转 */
+        animation: orb-spin 14s linear infinite;
+        animation-play-state: paused;
+      }
+
+      .orb.is-playing .orb__face--cover img {
+        animation-play-state: running;
+      }
+
+      @keyframes orb-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .orb__dot {
+        position: absolute;
+        right: 12%;
+        bottom: 12%;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #7fd6c2;
+        box-shadow: 0 0 8px rgba(127, 214, 194, 0.9);
+        opacity: 0;
+        transition: opacity 200ms ease;
+      }
+
+      .orb.is-live .orb__dot {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb" id="orb" title="侧耳 · 点击展开，拖动移动">
+      <span class="orb__halo"></span>
+
+      <!-- 没有歌曲信息时保持原来的样子：渐变球 + 波形图标 -->
+      <div class="orb__face orb__face--default">
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path
+            d="M16 38V26M24 50V14M32 42V22M40 54V10M48 34V30"
+            stroke="#f0b45f"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <!-- 拿到歌曲信息后显示封面 -->
+      <div class="orb__face orb__face--cover">
+        <img id="cover" alt="" />
+      </div>
+
+      <span class="orb__dot"></span>
+    </div>
+
+    <script>
+      const orb = document.getElementById('orb');
+      const cover = document.getElementById('cover');
+      const api = window.earsideDesktop;
+      let dragging = false;
+      let moved = false;
+      let startX = 0;
+      let startY = 0;
+
+      /* ------------------------------ 播放信息 ------------------------------ */
+
+      /** 没有在播/未检测到时，服务端给的是「未检测到正在播放」，按没有歌处理。 */
+      function hasTrack(data) {
+        return Boolean(data && data.title) && !data.title.startsWith('未检测到正在播放');
+      }
+
+      /**
+       * 渲染小球：
+       * - 没歌 / 没封面 → 默认球；
+       * - 有歌有封面 → 封面；在播时旋转，暂停时停在当前角度。
+       */
+      function render(data) {
+        const usable = hasTrack(data) && Boolean(data.coverUrl);
+        if (!usable) {
+          orb.classList.remove('is-track', 'is-playing');
+          orb.title = '侧耳 · 点击展开，拖动移动';
+          return;
+        }
+
+        if (cover.getAttribute('src') !== data.coverUrl) cover.src = data.coverUrl;
+        orb.classList.add('is-track');
+        orb.classList.toggle('is-playing', Boolean(data.playing));
+
+        const name = [data.title, data.artist].filter(Boolean).join(' - ');
+        orb.title = `侧耳 · ${name}（点击展开）`;
+      }
+
+      // 封面文件缺失/被清理时回退默认球，不显示破图
+      cover.addEventListener('error', () => {
+        orb.classList.remove('is-track', 'is-playing');
+        orb.title = '侧耳 · 点击展开，拖动移动';
+      });
+
+      api?.onNowPlaying?.(render);
+
+      /* -------------------------------- 拖动 -------------------------------- */
+
+      orb.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        dragging = true;
+        moved = false;
+        startX = event.screenX;
+        startY = event.screenY;
+        try {
+          orb.setPointerCapture(event.pointerId);
+        } catch {}
+        api?.orbDragStart?.();
+        event.preventDefault();
+      });
+
+      orb.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        const dx = event.screenX - startX;
+        const dy = event.screenY - startY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+        api?.orbDragMove?.(dx, dy);
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        api?.orbDragEnd?.(moved);
+      }
+
+      orb.addEventListener('pointerup', endDrag);
+      orb.addEventListener('pointercancel', endDrag);
+      window.addEventListener('blur', endDrag);
+      orb.addEventListener('contextmenu', (event) => {
+        event.preventDefault();
+        api?.showContextMenu?.();
+      });
+
+      window.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          api?.orbClick?.();
+        }
+      });
+    </script>
+  </body>
+</html>

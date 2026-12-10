@@ -1,0 +1,37 @@
+{
+  "code": 0,
+  "comment": {
+    "total": 860,
+    "hasmore": true,
+    "commentlist": [
+      {
+        "commentid": "qq_1",
+        "rootcommentcontent": "「平凡才是唯一的答案」这句，二十岁听不懂，三十岁不敢听。",
+        "time": 1796000000,
+        "praisenum": 311,
+        "user": {
+          "uin": "qq_ache_01",
+          "nick": "阿澈",
+          "avatarurl": ""
+        }
+      },
+      {
+        "commentid": "qq_2",
+        "rootcommentcontent": "骑车下班路上随机到这首，突然就不想加速了。",
+        "time": 1796000300,
+        "praisenum": 7,
+        "repliedcomments": [
+          {
+            "rootcommentcontent": "同款下班路。",
+            "user": { "nick": "山月" }
+          }
+        ],
+        "user": {
+          "uin": "qq_ache_02",
+          "nick": "阿澈",
+          "avatarurl": ""
+        }
+      }
+    ]
+  }
+}

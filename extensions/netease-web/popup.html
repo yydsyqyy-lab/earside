@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>侧耳网页随播</title>
+  </head>
+  <body>
+    <main>
+      <h1>侧耳网页随播</h1>
+      <div class="row"><span>服务</span><b id="port">4317</b></div>
+      <div class="row"><span>状态</span><b id="status">检查中…</b></div>
+      <p id="song">还没有收到播放上报</p>
+      <p id="error" class="error"></p>
+      <div class="actions">
+        <button id="open-web">打开网易云网页</button>
+        <button id="open-options" class="secondary">设置</button>
+      </div>
+      <small>只读播放信息，不控制播放。<br />安装/重载扩展后请刷新网易云网页。</small>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

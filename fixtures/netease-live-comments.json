@@ -1,0 +1,48 @@
+{
+  "code": 200,
+  "total": 1969835,
+  "more": true,
+  "hotComments": [
+    {
+      "commentId": 91001,
+      "content": "热评样本内容（脱敏）",
+      "time": 1796000000000,
+      "likedCount": 823297,
+      "user": {
+        "userId": "real_like_u1",
+        "nickname": "热评用户",
+        "avatarUrl": ""
+      }
+    }
+  ],
+  "comments": [
+    {
+      "commentId": 91002,
+      "content": "最新评论样本内容（脱敏）",
+      "time": 1796000300000,
+      "likedCount": 11,
+      "user": {
+        "userId": "real_like_u2",
+        "nickname": "最新用户",
+        "avatarUrl": ""
+      },
+      "beReplied": [
+        {
+          "content": "回复样本（脱敏）",
+          "user": { "nickname": "被回复用户" }
+        }
+      ]
+    },
+    {
+      "commentId": 91003,
+      "content": "另一条样本",
+      "time": 1796000400000,
+      "likedCount": 0,
+      "user": {
+        "userId": "real_like_u3",
+        "nickname": "普通用户",
+        "avatarUrl": ""
+      }
+    }
+  ]
+}

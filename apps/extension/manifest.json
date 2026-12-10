@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "侧耳 EarSide",
+  "version": "0.2.0",
+  "description": "在正在播放的歌曲评论区里按昵称检索公开评论（本地索引，只读）。",
+  "permissions": ["storage", "sidePanel", "activeTab", "scripting"],
+  "host_permissions": [
+    "http://127.0.0.1:4317/*",
+    "https://music.163.com/*",
+    "https://y.qq.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "侧耳 EarSide"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://music.163.com/*", "https://y.qq.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

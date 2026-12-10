@@ -1,0 +1,12 @@
+{
+  "name": "@earside/web",
+  "version": "1.1.0-web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@earside/core-models": "*",
+    "@earside/protocol": "*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
