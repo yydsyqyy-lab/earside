@@ -107,6 +107,8 @@ npm run desktop:build  # 只构建
 - 托盘和 `Ctrl+Alt+F` 可显示/隐藏；
 - 右上角提供收起/退出。
 
+![alt text](image.png)
+
 ### 网页端
 
 ```bash
@@ -118,6 +120,8 @@ npm run web
 ```text
 http://127.0.0.1:4317
 ```
+
+![alt text](image-1.png)
 
 ### 离线 demo
 
